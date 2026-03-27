@@ -1,0 +1,42 @@
+document.addEventListener("DOMContentLoaded",()=>{let e=document.getElementById("save_sys"),t=document.getElementById("def"),l=document.getElementById("password"),r=document.getElementById("others"),s=document.getElementById("add_sys"),a=!1,i=null;try{if("object"==typeof systs)i=systs;else throw Error("error")}catch(n){i=null}function $(e){let t="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",l="";for(let r=0;r<e;r++){let s=Math.floor(Math.random()*t.length);l+=t[s]}return l}if(null!=i){t.value=i.default,r.querySelector("ul").innerHTML="";try{let c=0;for(;c<i.others.length;){let o=i.others[c];try{let d=document.createElement("li"),u=$(25);d.setAttribute("class","w-full shadow-md syss mt-2"),d.innerHTML=`<input id="${u}" type="checkbox" hidden />
+                    <label for="${u}" class="w-full cursor-pointer"><span class="fa fa-angle-right"></span>${null===o.message?"Unknown":o.message}</label>
+                    <ul class="group-list">
+                        <hr class="p-0 m-0">
+                        <div class="p-4">
+                            <div class="w-full mb-3">
+                                <label for="s_${u}" class="mb-1 text-sm">Sistema</label>
+                                <textarea id="s_${u}" rows="6" style="max-height: 300px;" class="system block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-purple-400 focus:border-purple-600" placeholder="Escribe...">${null===o.system?"":o.system}</textarea>
+                            </div>
+                            <div class="w-full mb-3">
+                                <label for="d_${u}" class="mb-1 text-sm">Descripci\xf3n</label>
+                                <input type="text" value="${null===o.description?"Unknown":o.description}" id="d_${u}" placeholder="Escribe..." class="description block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-purple-400 focus:border-purple-600">
+                            </div>
+                            <div class="w-full mb-3">
+                                <label for="m_${u}" class="mb-1 text-sm">Mensaje inicial</label>
+                                <textarea id="m_${u}" rows="6" style="max-height: 300px;" class="message_init block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-purple-400 focus:border-purple-600" placeholder="Escribe...">${null===o.message?"":o.message}</textarea>
+                            </div>
+                            <div class="flex flex-row-reverse c_b gap-2"></div>
+                        </div>
+                    </ul>`,r.querySelector("ul").prepend(d);let p=document.createElement("button");p.setAttribute("class","inline-flex h-12 items-center justify-center rounded-md bg-purple-300 px-3 font-medium transition active:scale-110"),p.innerHTML='<img src="/images/delete.png" alt="delete.png" style="width: 20px;" class="max-w-full h-auto">',p.addEventListener("click",()=>{let e=confirm("\xbfEst\xe1s seguro de que deseas eliminarlo?");!0===e&&d.remove()});let _=document.createElement("button");_.setAttribute("class","inline-flex h-12 items-center justify-center rounded-md bg-purple-300 px-3 font-medium transition active:scale-110"),_.innerHTML='<img src="/images/link.png" alt="link.png" style="width: 20px;" class="max-w-full h-auto">',_.addEventListener("click",()=>{window.open("/chat?sys="+encodeURIComponent(o.id))}),d.querySelector(".c_b").appendChild(p),d.querySelector(".c_b").appendChild(_)}catch(m){}c++}}catch(g){}}s.addEventListener("click",()=>{let e=document.createElement("li"),t=$(25);e.setAttribute("class","w-full shadow-md syss mt-2"),e.innerHTML=`<input id="${t}" type="checkbox" hidden />
+        <label for="${t}" class="w-full cursor-pointer"><span class="fa fa-angle-right"></span>Unknown</label>
+        <ul class="group-list">
+            <hr class="p-0 m-0">
+            <div class="p-4">
+                <div class="w-full mb-3">
+                    <label for="s_${t}" class="mb-1 text-sm">Sistema</label>
+                    <textarea id="s_${t}" rows="6" style="max-height: 300px;" class="system block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-purple-400 focus:border-purple-600" placeholder="Escribe..."></textarea>
+                </div>
+                <div class="w-full mb-3">
+                    <label for="d_${t}" class="mb-1 text-sm">Descripci\xf3n</label>
+                    <input type="text" value="" placeholder="Escribe..." class="description block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-purple-400 focus:border-purple-600">
+                </div>
+                <div class="w-full mb-3">
+                    <label for="m_${t}" class="mb-1 text-sm">Mensaje inicial</label>
+                    <textarea id="m_${t}" rows="6" style="max-height: 300px;" class="message_init block p-2.5 w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 focus:ring-purple-400 focus:border-purple-600" placeholder="Escribe..."></textarea>
+                </div>
+                <div class="flex flex-row-reverse c_b gap-2"></div>
+            </div>
+        </ul>`,r.querySelector("ul").prepend(e);let l=document.createElement("button");l.setAttribute("class","inline-flex h-12 items-center justify-center rounded-md bg-purple-300 px-3 font-medium transition active:scale-110"),l.innerHTML='<img src="/images/delete.png" alt="delete.png" style="width: 20px;" class="max-w-full h-auto">',l.addEventListener("click",()=>{!0===confirm("\xbfEst\xe1s seguro de que deseas eliminarlo?")&&e.remove()});let s=document.createElement("button");s.setAttribute("class","inline-flex h-12 items-center justify-center rounded-md bg-purple-300 px-3 font-medium transition active:scale-110"),s.innerHTML='<img src="/images/link.png" alt="link.png" style="width: 20px;" class="max-w-full h-auto">',s.addEventListener("click",()=>{window.open("/chat?sys="+encodeURIComponent(ot_.id))}),e.querySelector(".c_b").appendChild(l),e.querySelector(".c_b").appendChild(s)}),e.addEventListener("click",async()=>{let r=null;if(l.value.toString().length<=0){l.select();return}if(!0===a)return;a=!0,e.innerHTML=`<svg aria-hidden="true" class="inline w-4 h-4 text-gray-200 animate-spin dark:text-gray-600 fill-blue-600" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z" fill="currentColor"/>
+            <path d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z" fill="currentFill"/>
+        </svg>`;let s=[];try{let i=0;for(;i<document.querySelectorAll("#others .syss").length;){try{let n=document.querySelectorAll("#others .syss")[i];s.push({message:n.querySelector(".message_init").value,description:n.querySelector(".description").value,system:n.querySelector(".system").value,id:$(25)})}catch(c){s=[]}i++}}catch(o){s=[]}try{if(r=await fetch("/chat/controls",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:l.value,default:t.value,others:s})}),403===r.status){alert("Contrase\xf1a incorrecta, int\xe9ntalo de nuevo."),a=!1,e.innerHTML="Guardar cambios";return}if(200!=r.status)throw Error("error");r=await r.json(),alert("Los datos se han guardado exitosamente"),a=!1,e.innerHTML="Guardar cambios"}catch(d){alert("Ocurri\xf3 un error en el servidor, int\xe9ntalo de nuevo"),a=!1,e.innerHTML="Guardar cambios"}})});

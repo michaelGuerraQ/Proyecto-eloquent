@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",()=>{let s=document.querySelector("html"),e=document.getElementById("header_section");document.addEventListener("scroll",()=>{s.scrollTop<200?e.classList.contains("shadow")&&e.classList.remove("shadow"):e.classList.contains("shadow")||e.classList.add("shadow")})});
